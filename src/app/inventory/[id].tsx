@@ -140,7 +140,7 @@ function ItemDetail({
 
   if (!isAdmin && item) {
     return (
-      <ScrollView contentContainerStyle={styles.container}>
+      <ScrollView contentContainerStyle={styles.container} keyboardShouldPersistTaps="handled">
         <Text style={styles.title}>{item.name}</Text>
         <Text>Categoría: {item.category}</Text>
         <Text>Ubicación: {item.location}</Text>
@@ -155,7 +155,7 @@ function ItemDetail({
   }
 
   return (
-    <ScrollView contentContainerStyle={styles.container}>
+    <ScrollView contentContainerStyle={styles.container} keyboardShouldPersistTaps="handled">
       <Text style={styles.title}>{item ? 'Editar material' : 'Nuevo material'}</Text>
 
       <TextInput style={styles.input} placeholder="Nombre" value={name} onChangeText={setName} />

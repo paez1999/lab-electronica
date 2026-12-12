@@ -65,6 +65,7 @@ export default function InventoryScreen() {
         data={visible}
         keyExtractor={(item) => item.id}
         contentContainerStyle={styles.list}
+        keyboardShouldPersistTaps="handled"
         ListEmptyComponent={<Text style={styles.empty}>No hay materiales con ese filtro.</Text>}
         renderItem={({ item }) => (
           <ItemRow

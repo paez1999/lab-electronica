@@ -118,6 +118,11 @@ export default function StationScreen() {
     setMessage('Parte abierto.');
   }
 
+  async function handleCloseRepair(repairId: string) {
+    await workstations.closeRepair(repairId);
+    setMessage('Parte cerrado. Puesto reparado.');
+  }
+
   function handleDelete() {
     confirmAction(
       'Eliminar puesto',
@@ -131,7 +136,7 @@ export default function StationScreen() {
   }
 
   return (
-    <ScrollView contentContainerStyle={styles.container}>
+    <ScrollView contentContainerStyle={styles.container} keyboardShouldPersistTaps="handled">
       <Text style={styles.title}>{station.name}</Text>
 
       <Text style={[styles.badge, { backgroundColor: statusColor[status] }]}>
@@ -219,7 +224,7 @@ export default function StationScreen() {
                     Parte: {repair.note} · {repair.done ? 'Hecho' : 'En curso'}
                   </Text>
                   {isAdmin && !repair.done && (
-                    <Pressable onPress={() => workstations.closeRepair(repair.id)}>
+                    <Pressable onPress={() => handleCloseRepair(repair.id)}>
                       <Text style={styles.link}>Marcar hecho</Text>
                     </Pressable>
                   )}

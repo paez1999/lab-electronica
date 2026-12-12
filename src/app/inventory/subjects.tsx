@@ -71,6 +71,7 @@ export default function SubjectsScreen() {
     confirmAction('Eliminar asignatura', `¿Seguro que quieres eliminar ${subject.name}?`, 'Eliminar', async () => {
       await deleteSubject(subject.id);
       if (editingId === subject.id) resetForm();
+      setMessage('Asignatura eliminada.');
     });
   }
 
@@ -93,7 +94,7 @@ export default function SubjectsScreen() {
   }
 
   return (
-    <ScrollView contentContainerStyle={styles.container}>
+    <ScrollView contentContainerStyle={styles.container} keyboardShouldPersistTaps="handled">
       <Text style={styles.title}>Materiales por asignatura</Text>
 
       {subjects.length === 0 && <Text style={styles.empty}>No hay asignaturas todavía.</Text>}

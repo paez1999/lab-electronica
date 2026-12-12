@@ -83,7 +83,7 @@ function ShiftForm({ initial, shifts, saveShift, deleteShift }: ShiftFormProps) 
   }
 
   return (
-    <ScrollView contentContainerStyle={styles.container}>
+    <ScrollView contentContainerStyle={styles.container} keyboardShouldPersistTaps="handled">
       <Text style={styles.title}>{initial ? 'Editar turno' : 'Nuevo turno'}</Text>
 
       <TextInput style={styles.input} placeholder="Asignatura" value={subject} onChangeText={setSubject} />

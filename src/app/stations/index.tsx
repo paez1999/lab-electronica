@@ -67,7 +67,7 @@ export default function StationsScreen() {
   }
 
   return (
-    <ScrollView contentContainerStyle={styles.container}>
+    <ScrollView contentContainerStyle={styles.container} keyboardShouldPersistTaps="handled">
       <Text style={styles.title}>Puestos de trabajo</Text>
 
       <View style={styles.summary}>

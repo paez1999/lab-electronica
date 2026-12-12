@@ -75,7 +75,7 @@ export default function FreeAccessScreen() {
   }
 
   return (
-    <ScrollView contentContainerStyle={styles.container}>
+    <ScrollView contentContainerStyle={styles.container} keyboardShouldPersistTaps="handled">
       <Text style={styles.title}>Acceso libre</Text>
 
       <Text style={styles.info}>
